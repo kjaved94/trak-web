@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAK — Every order. One calm place.</title>
+<meta name="description" content="TRAK automatically tracks your orders, shipments, and refunds from your email.">
+<meta property="og:title" content="TRAK — Every order. One calm place.">
+<meta property="og:description" content="Automatically tracks orders, shipments, and refunds from your email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050505;--fg:#f5f5f3;--muted:rgba(245,245,243,0.45);--muted2:rgba(245,245,243,0.25)}
+html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;overflow-x:hidden;height:100%}
+.hero{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas#scene{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+/* grain */
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
+/* center content */
+.content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2rem;padding:2rem;max-width:560px}
+.logo-mark{width:88px;height:88px;border-radius:22px;overflow:hidden;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+.brand{font-size:2.8rem;font-weight:700;letter-spacing:0.22em;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.4s forwards}
+.tagline{font-size:clamp(1rem,2.2vw,1.15rem);color:var(--muted);line-height:1.7;letter-spacing:0.015em;max-width:420px;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.6s forwards}
+.tagline em{font-style:normal;color:var(--fg);font-weight:600}
+.cta-wrap{opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.85s forwards}
+.cta{display:inline-flex;align-items:center;gap:0.65rem;background:var(--fg);color:var(--bg);text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.95rem 2.2rem;border-radius:60px;transition:all 0.35s cubic-bezier(0.16,1,0.3,1)}
+.cta:hover{transform:scale(1.04);box-shadow:0 0 50px rgba(245,245,243,0.12)}
+.cta svg{width:18px;height:18px;flex-shrink:0}
+.footer{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:1.4rem;display:flex;justify-content:center;gap:2.5rem;animation:fadeIn 1.5s ease 1.2s forwards;opacity:0}
+.footer a{color:var(--muted2);text-decoration:none;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.3s}
+.footer a:hover{color:var(--muted)}
+@keyframes riseIn{0%{opacity:0;transform:translateY(35px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@media(max-width:500px){.brand{font-size:2rem;letter-spacing:0.18em}.logo-mark{width:68px;height:68px;border-radius:16px}.cta{padding:0.85rem 1.8rem;font-size:0.75rem}}
+</style>
+</head>
+<body>
+<section class="hero">
+<canvas id="scene"></canvas>
+<div class="content">
+  <div class="logo-mark"><img id="logo" alt="TRAK"></div>
+  <div class="brand">TRAK</div>
+  <p class="tagline"><em>Every order. Every refund.</em><br>Automatically tracked from your email.</p>
+  <div class="cta-wrap">
+    <a href="https://apps.apple.com/app/trak/id6740647562" class="cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on iOS
+    </a>
+  </div>
+</div>
+<div class="footer">
+  <a href="https://api.trakapp.us/privacy">Privacy</a>
+  <a href="https://api.trakapp.us/terms">Terms</a>
+  <a href="mailto:kinaan.javed@gmail.com">Contact</a>
+</div>
+</section>
+<script>
+// Inline the logo
+document.getElementById('logo').src = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAECAQIGBwUIA//EAFAQAQABAwMBBAUHBwoDBgUFAAABAgMEBQYRBwghMWESIkFRcRMyN2GBIyQnQmV0kZKxtDOhwRZDc4KEkhcooqTRNVNVg8P/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/AMNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABJUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHDY8UWAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAElUlQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASVcfYsAoAAAAAAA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wzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2Gw zO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/8qaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2GwzO7JfSHIszRZxdbxavZXb1Gen/AMqaYBr2Gw//2Q==";
+// ============================================
+// FLOATING 3D PACKAGES
+// ============================================
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+class Package {
+  constructor() { this.reset(true); }
+  reset(initial) {
+    this.x = initial ? Math.random() * W : -100 - Math.random() * 300;
+    this.y = Math.random() * H;
+    this.z = Math.random() * 3 + 0.5;
+    this.size = (14 + Math.random() * 20) / this.z;
+    this.speed = (0.12 + Math.random() * 0.3) / (this.z * 0.6);
+    this.rotation = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random() - 0.5) * 0.002;
+    this.alpha = (0.06 + Math.random() * 0.14) / this.z;
+    this.drift = (Math.random() - 0.5) * 0.1;
+    this.tapeWidth = 0.18 + Math.random() * 0.14;
+  }
+  update() {
+    this.x += this.speed;
+    this.y += this.drift;
+    this.rotation += this.rotSpeed;
+    if (this.x > W + this.size * 4) this.reset(false);
+    if (this.y < -50) this.y = H + 50;
+    if (this.y > H + 50) this.y = -50;
+  }
+  draw(c) {
+    c.save();
+    c.translate(this.x, this.y);
+    c.rotate(this.rotation);
+    c.globalAlpha = this.alpha;
+    const s = this.size, half = s / 2;
+    const topX = s * 0.4, topY = s * 0.25;
+    c.strokeStyle = '#f5f5f3';
+    c.lineWidth = 0.7;
+    // front
+    c.beginPath(); c.rect(-half, -half, s, s); c.stroke();
+    // top
+    c.beginPath(); c.moveTo(-half, -half); c.lineTo(-half + topX, -half - topY); c.lineTo(half + topX, -half - topY); c.lineTo(half, -half); c.closePath(); c.stroke();
+    // right
+    c.beginPath(); c.moveTo(half, -half); c.lineTo(half + topX, -half - topY); c.lineTo(half + topX, half - topY); c.lineTo(half, half); c.closePath(); c.stroke();
+    // tape front
+    const tw = s * this.tapeWidth;
+    c.fillStyle = `rgba(245,245,243,${this.alpha * 0.35})`;
+    c.fillRect(-tw / 2, -half, tw, s);
+    // tape top
+    c.beginPath(); c.moveTo(-tw / 2, -half); c.lineTo(-tw / 2 + topX, -half - topY); c.lineTo(tw / 2 + topX, -half - topY); c.lineTo(tw / 2, -half); c.closePath(); c.fill();
+    c.restore();
+  }
+}
+const packages = [];
+const count = Math.min(Math.floor(W / 28), 50);
+for (let i = 0; i < count; i++) packages.push(new Package());
+const stars = [];
+for (let i = 0; i < 70; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1 + 0.3, a: Math.random() * 0.12 + 0.02, speed: Math.random() * 0.03 + 0.005 });
+function drawConnections() {
+  for (let i = 0; i < packages.length; i++) {
+    for (let j = i + 1; j < packages.length; j++) {
+      const a = packages[i], b = packages[j];
+      const dx = a.x - b.x, dy = a.y - b.y, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 160) {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(245,245,243,${(1 - dist / 160) * 0.035})`;
+        ctx.lineWidth = 0.4; ctx.stroke();
+      }
+    }
+  }
+}
+let time = 0;
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  time += 0.008;
+  for (const s of stars) { s.x -= s.speed; if (s.x < 0) { s.x = W; s.y = Math.random() * H; } ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(245,245,243,${s.a + Math.sin(time + s.x) * 0.015})`; ctx.fill(); }
+  drawConnections();
+  packages.sort((a, b) => b.z - a.z);
+  for (const p of packages) { p.update(); p.draw(ctx); }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
