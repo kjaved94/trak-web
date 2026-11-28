@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRAK — Every order. One calm place.</title>
+<title>TRAK — Every order. Every refund.</title>
 <meta name="description" content="TRAK automatically tracks your orders, shipments, and refunds from your email.">
-<meta property="og:title" content="TRAK — Every order. One calm place.">
+<meta property="og:title" content="TRAK — Every order. Every refund.">
 <meta property="og:description" content="Automatically tracks orders, shipments, and refunds from your email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,25 +13,40 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#050505;--fg:#f5f5f3;--muted:rgba(245,245,243,0.45);--muted2:rgba(245,245,243,0.25)}
-html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;overflow-x:hidden;height:100%}
+html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
 .hero{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 canvas#scene{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
 /* grain */
 .hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
 /* center content */
 .content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2rem;padding:2rem;max-width:560px}
-.logo-mark{width:88px;height:88px;border-radius:22px;overflow:hidden;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards}
-.logo-mark img{width:100%;height:100%;object-fit:cover}
+.logo-mark{width:88px;height:88px;border-radius:22px;overflow:hidden;background:#141414;border:1px solid rgba(245,245,243,0.14);box-shadow:0 20px 60px rgba(0,0,0,0.6);opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards}
+.logo-mark svg{display:block;width:100%;height:100%}
 .brand{font-size:2.8rem;font-weight:700;letter-spacing:0.22em;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.4s forwards}
 .tagline{font-size:clamp(1rem,2.2vw,1.15rem);color:var(--muted);line-height:1.7;letter-spacing:0.015em;max-width:420px;opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.6s forwards}
 .tagline em{font-style:normal;color:var(--fg);font-weight:600}
 .cta-wrap{opacity:0;animation:riseIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.85s forwards}
 .cta{display:inline-flex;align-items:center;gap:0.65rem;background:var(--fg);color:var(--bg);text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.95rem 2.2rem;border-radius:60px;transition:all 0.35s cubic-bezier(0.16,1,0.3,1)}
-.cta:hover{transform:scale(1.04);box-shadow:0 0 50px rgba(245,245,243,0.12)}
+
 .cta svg{width:18px;height:18px;flex-shrink:0}
-.footer{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:1.4rem;display:flex;justify-content:center;gap:2.5rem;animation:fadeIn 1.5s ease 1.2s forwards;opacity:0}
+.footer{padding:2.5rem 1.4rem 2rem;display:flex;justify-content:center;gap:2.5rem;animation:fadeIn 1.5s ease 1.2s forwards;opacity:0}
 .footer a{color:var(--muted2);text-decoration:none;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.3s}
 .footer a:hover{color:var(--muted)}
+.more{position:absolute;bottom:1.6rem;left:0;right:0;z-index:3;text-align:center;color:var(--muted2);font-size:0.78rem;text-decoration:none;animation:fadeIn 1.5s ease 1.4s forwards;opacity:0}
+.more:hover{color:var(--muted)}
+.about{max-width:980px;margin:0 auto;padding:clamp(3.5rem,9vw,7rem) 1.5rem 2rem}
+.about h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:600;letter-spacing:-0.02em;line-height:1.12;max-width:17em}
+.about .lede{color:var(--muted);font-size:1.05rem;line-height:1.65;max-width:38em;margin-top:1.1rem}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.5rem;margin-top:3rem}
+.feat{padding:1.6rem 0;border-top:1px solid rgba(245,245,243,0.12)}
+.feat h3{font-size:1.08rem;font-weight:600}
+.feat p{color:var(--muted);font-size:0.97rem;line-height:1.6;margin-top:0.45rem}
+.steps{margin-top:3.5rem;padding:1.8rem 2rem;border:1px solid rgba(245,245,243,0.12);border-radius:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.steps b{display:block;font-weight:600;font-size:1rem}
+.steps span{display:block;color:var(--muted);font-size:0.93rem;line-height:1.55;margin-top:0.35rem}
+.privacy{color:var(--muted2);font-size:0.9rem;line-height:1.6;margin-top:1.6rem;max-width:44em}
+@media(max-width:640px){.feats,.steps{grid-template-columns:minmax(0,1fr)}}
 @keyframes riseIn{0%{opacity:0;transform:translateY(35px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
 @media(max-width:500px){.brand{font-size:2rem;letter-spacing:0.18em}.logo-mark{width:68px;height:68px;border-radius:16px}.cta{padding:0.85rem 1.8rem;font-size:0.75rem}}
@@ -41,16 +56,35 @@ canvas#scene{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
 <section class="hero">
 <canvas id="scene"></canvas>
 <div class="content">
-  <div class="logo-mark"><img id="logo" alt="TRAK"></div>
+  <div class="logo-mark" role="img" aria-label="TRAK logo"><svg viewBox="0 0 88 88" fill="none" stroke="#f5f5f3" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M44 22 63 33v22L44 66 25 55V33z"/><path d="M25 33l19 11 19-11M44 44v22"/></svg></div>
   <div class="brand">TRAK</div>
   <p class="tagline"><em>Every order. Every refund.</em><br>Automatically tracked from your email.</p>
   <div class="cta-wrap">
-    <a href="https://apps.apple.com/app/trak/id6740647562" class="cta">
+    <span class="cta">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download on iOS
-    </a>
+      Coming soon to iOS
+    </span>
   </div>
 </div>
+<a class="more" href="#about">See what it does</a>
+</section>
+<section class="about" id="about">
+  <h2>Your inbox already knows what you bought. TRAK reads it for you.</h2>
+  <p class="lede">TRAK is an iOS app that connects to your Gmail, finds your order, shipping and refund emails, and turns them into one live list. No forwarding and no copying tracking numbers.</p>
+  <div class="feats">
+    <div class="feat"><h3>Every order in one feed</h3><p>Orders from any store, sorted into arriving, delivered and needs action, with the order number and total on each.</p></div>
+    <div class="feat"><h3>One-tap support emails</h3><p>Pick a reason, such as a late refund, a missing item or a damaged one, and TRAK opens an email to the merchant with your order details already filled in.</p></div>
+    <div class="feat"><h3>Refunds you can check</h3><p>See what each store owes you, which refunds are overdue, and confirm when the money arrives.</p></div>
+    <div class="feat"><h3>Return deadlines</h3><p>A countdown on each order shows how many days are left to send it back, with the store's policy and contact details.</p></div>
+  </div>
+  <div class="steps">
+    <div><b>1. Connect Gmail</b><span>Sign in with Google. Access is read-only.</span></div>
+    <div><b>2. TRAK finds your orders</b><span>It reads order, shipping and refund emails and nothing else.</span></div>
+    <div><b>3. Track everything</b><span>Orders, deliveries, returns and refunds in one place.</span></div>
+  </div>
+  <p class="privacy">TRAK only reads receipts and shipping or refund updates. It stores the order details, not your emails, and you can disconnect or delete your data at any time.</p>
+</section>
+<section>
 <div class="footer">
   <a href="https://api.trakapp.us/privacy">Privacy</a>
   <a href="https://api.trakapp.us/terms">Terms</a>
@@ -58,8 +92,6 @@ canvas#scene{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
 </div>
 </section>
 <script>
-// Inline the logo
-document.getElementById('logo').src = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAEIQIGBwUEA//EAFAQAQABAwMBBAUHBwoDBgUFAAABAgMEBQYRBwghMWESIkFRcRMyN2NydbMJFBU4UmOBIyQnQmV0kZKhtDOhwRZDc4KEshcooqTRNVNVg8P/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/AMNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANDY8UWAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAElUlQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASVcfYsAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOKwiwCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiuLlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOKwiwCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4rBJAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAk+CpPgCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//2Q==";
 // ============================================
 // FLOATING 3D PACKAGES
 // ============================================
