@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAK — Try the app</title>
+<meta name="robots" content="noindex">
+<script>
+  // Phones get the app full screen; larger screens see it inside a phone frame.
+  if (window.matchMedia('(max-width: 720px)').matches) location.replace('/demo/app/');
+</script>
+<style>
+:root{--bg:#050505;--fg:#f5f5f3;--muted:rgba(245,245,243,0.55);--muted2:rgba(245,245,243,0.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',system-ui,sans-serif}
+main{min-height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(2rem,6vw,6rem);padding:3vh 4vw}
+.copy{max-width:23rem}
+.copy a.home{color:var(--muted2);text-decoration:none;font-size:0.85rem}
+.copy a.home:hover{color:var(--muted)}
+h1{font-size:2.4rem;line-height:1.1;letter-spacing:-0.02em;margin:1.4rem 0 1rem}
+p{color:var(--muted);line-height:1.6;font-size:1rem;margin-bottom:0.9rem}
+p strong{color:var(--fg);font-weight:600}
+.note{color:var(--muted2);font-size:0.85rem;margin-top:1.6rem}
+.phone{--s:0.9;padding:calc(12px*var(--s));border-radius:calc(58px*var(--s));background:#1c1c1e;box-shadow:0 0 0 1px rgba(245,245,243,0.12),0 40px 120px rgba(0,0,0,0.8);flex:none}
+.screen{width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(48px*var(--s));overflow:hidden;background:#F3EDE4}
+.screen iframe{border:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--s))}
+</style>
+</head>
+<body>
+<main>
+  <div class="copy">
+    <a class="home" href="/">← trakapp.us</a>
+    <h1>Try TRAK</h1>
+    <p>This is the TRAK iOS app running in your browser on sample orders and refunds. Tap <strong>Try Demo</strong> to go straight in, or <strong>Get Started</strong> to see the Gmail onboarding flow.</p>
+    <p>Open any order and tap <strong>Support</strong> to see the one-tap support emails: pick a reason and your email app opens a message to the merchant with the order details already filled in.</p>
+    <p class="note">Demo only. Nothing connects to Gmail, and the sample merchant addresses end in .example, so no email reaches a real company.</p>
+  </div>
+  <div class="phone"><div class="screen"><iframe src="/demo/app/" title="TRAK demo"></iframe></div></div>
+</main>
+<script>
+  function fit(){var s=Math.min(1,(window.innerHeight*0.94-24)/844);document.querySelector('.phone').style.setProperty('--s',s.toFixed(4));}
+  fit();window.addEventListener('resize',fit);
+</script>
+</body>
+</html>
